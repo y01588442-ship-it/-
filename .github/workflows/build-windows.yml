@@ -1,0 +1,24 @@
+name: Build Maktabati Windows Desktop
+on:
+  workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - name: Build Windows Release (.exe)
+        shell: pwsh
+        run: |
+          flutter config --enable-windows-desktop
+          flutter create --org com.yahyanashab --project-name nursingstudents --platforms=windows .
+          flutter pub get
+          flutter build windows --release
+          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "maktabati-windows.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maktabati-windows-desktop
+          path: maktabati-windows.zip
