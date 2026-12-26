@@ -22,7 +22,7 @@ jobs:
             exit 1
           fi
           echo "Extracting: $ZIP_FILE"
-          unzip -o "$ZIP_FILE" -d .
+          unzip -o "$ZIP_FILE" -x ".github/workflows/*" -d .
           rm -f "$ZIP_FILE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
